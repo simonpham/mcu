@@ -913,3 +913,31 @@ p {
     scroll-behavior: auto;
   }
 }
+
+.legal .highlights {
+  display: grid;
+  gap: var(--s4);
+  margin-top: var(--s5);
+}
+
+@media (min-width: 640px) {
+  .legal .highlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.legal .highlights > div {
+  padding: var(--s4) var(--s5);
+  border-radius: var(--r-inner);
+  background: var(--surface);
+}
+
+.legal .highlights h3 {
+  font-size: 17px;
+}
+
+.legal .highlights p {
+  margin-top: var(--s1);
+  font-size: 15px;
+  color: var(--ink-2);
+}
