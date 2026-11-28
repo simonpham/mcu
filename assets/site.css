@@ -279,6 +279,28 @@ p {
   font-size: 17px;
 }
 
+/* Official Google Play badge: used as is, never recolored. */
+.store-badge {
+  display: inline-flex;
+  border-radius: 10px;
+  transition: transform 0.15s ease;
+}
+
+.store-badge img {
+  display: block;
+  width: auto;
+  height: 52px;
+}
+
+.store-badge:hover {
+  transform: translateY(-1px);
+}
+
+.store-badge:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -350,8 +372,9 @@ p {
 .actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: var(--s3);
+  gap: var(--s4);
   margin-top: var(--s8);
 }
 
