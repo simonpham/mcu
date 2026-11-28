@@ -1,333 +1,484 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Media Converter Pro: Ultimate</title>
-        <link rel="icon" href="assets/favicon.ico" sizes="any">
-        <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script>
-            tailwind.config = {
-                darkMode: "class",
-            };
-        </script>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap"
-            rel="stylesheet"
-        />
-        <style>
-            body {
-                font-family: "Nunito", sans-serif;
-            }
-            /* Style for the theme toggle button */
-            .theme-toggle-btn {
-                position: fixed;
-                top: 1rem;
-                right: 1rem;
-                background-color: transparent;
-                border: none;
-                cursor: pointer;
-                z-index: 100;
-            }
-            .theme-toggle-btn .icon {
-                font-size: 2rem;
-                color: #6b7280; /* Gray-500 */
-            }
-            .dark .theme-toggle-btn .icon {
-                color: #d1d5db; /* Gray-300 */
-            }
-        </style>
-        <!-- Chosen Palette: Calm Harmony (Warm Neutrals) -->
-        <!-- Application Structure Plan: The SPA is structured as a product landing page with distinct, scrollable sections. The main user flow is from a central, impactful hero section to feature highlights, then to clear calls-to-action for app downloads. This structure was chosen to guide the user from initial interest to taking action (downloading the app) while providing key information and reaffirming the app's core values (privacy, speed) without requiring a deep dive into an entire website. A theme toggle has been added for enhanced user comfort. -->
-        <!-- Visualization & Content Choices: The content is a mix of headings, descriptive text, and images. Goal: Persuade & Inform. Method: The page's structure and layout are the primary "visualization." Unicode icons and placeholder images for a logo and app screenshots have been added to make the page more visually appealing and informative. Interaction: Simple, direct links to download the app and view the privacy policy, and a new theme toggle button. Justification: This design is effective for a landing page, providing necessary information in a digestible format. Library/Method: HTML/Tailwind for structure and styling, with vanilla JS for the interactive theme toggle. CONFIRMATION: NO SVG/Mermaid. -->
-        <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
-    </head>
-    <body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-200">
-        <button id="theme-toggle" class="theme-toggle-btn">
-            <span class="icon" role="img" aria-label="Theme toggle">
-                <span id="sun-icon">☀️</span>
-                <span id="moon-icon" class="hidden">🌙</span>
-            </span>
-        </button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Media Converter Pro: Ultimate · Convert video and audio on your phone</title>
+    <meta
+      name="description"
+      content="Convert video and audio right on your Android phone. 25 formats, quick presets, trimming and batch queues, powered by FFmpeg. Your files never leave your device. Free and open source."
+    />
+    <meta name="theme-color" content="#fbfaff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14111b" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://mcu.sofluffy.io/" />
+    <link rel="icon" href="assets/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="preload" href="assets/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/site.css" />
 
-        <div class="flex flex-col items-center min-h-screen">
-            <div class="container mx-auto max-w-4xl p-4 sm:p-6 md:p-8">
-                <!-- Hero Section -->
-                <section
-                    class="flex flex-col items-center justify-center text-center py-16"
-                >
-                    <!-- Logo that changes based on theme -->
-                    <img
-                        src="assets/logo-light.png"
-                        alt="Media Converter Pro: Ultimate App Logo (Light Theme)"
-                        class="w-24 h-24 sm:w-32 sm:h-32 mb-6 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-700 block dark:hidden"
-                    />
-                    <img
-                        src="assets/logo-dark.png"
-                        alt="Media Converter Pro: Ultimate App Logo (Dark Theme)"
-                        class="w-24 h-24 sm:w-32 sm:h-32 mb-6 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-700 hidden dark:block"
-                    />
-                    <h1
-                        class="text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight"
-                    >
-                        Media Converter Pro:
-                        <span
-                            class="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-indigo-600 font-extrabold"
-                            >Ultimate</span
-                        >
-                    </h1>
-                    <p
-                        class="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-2xl"
-                    >
-                        Your ultimate solution for all media conversion needs,
-                        right on your device. Fast, private, and fully offline.
-                    </p>
-                    <div
-                        class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4"
-                    >
-                        <a
-                            href="https://play.google.com/store/apps/details?id=com.github.khangnt.mcp"
-                            class="inline-block bg-blue-600 text-white font-bold py-3 px-6 rounded-full shadow-md hover:bg-blue-700 transition-colors"
-                        >
-                            Download for Android
-                        </a>
-                        <span
-                            class="inline-block bg-gray-200 text-gray-400 font-bold py-3 px-6 rounded-full shadow-md cursor-not-allowed dark:bg-gray-700 dark:text-gray-300"
-                        >
-                            Coming Soon for iOS
-                        </span>
-                    </div>
-                </section>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mcu.sofluffy.io/" />
+    <meta property="og:title" content="Media Converter Pro: Ultimate" />
+    <meta
+      property="og:description"
+      content="Convert video and audio right on your phone. 25 formats, powered by FFmpeg. Nothing gets uploaded."
+    />
+    <meta property="og:image" content="https://mcu.sofluffy.io/assets/shots/queue-tablet-light.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
 
-                <!-- Features Section -->
-                <section
-                    class="py-12 border-t border-gray-200 dark:border-gray-700"
-                >
-                    <h2
-                        class="text-3xl font-bold text-center text-gray-900 dark:text-white mb-8"
-                    >
-                        Features That Matter
-                    </h2>
-                    <div
-                        class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center"
-                    >
-                        <div
-                            class="bg-white p-6 rounded-3xl shadow-sm border border-gray-200 dark:bg-gray-800 dark:border-gray-700"
-                        >
-                            <span class="text-4xl mb-4 block">🚀</span>
-                            <h3 class="text-xl font-bold mb-2">Blazing Fast</h3>
-                            <p class="text-gray-600 dark:text-gray-400">
-                                Conversions happen instantly on your device,
-                                leveraging its full power without delays.
-                            </p>
-                        </div>
-                        <div
-                            class="bg-white p-6 rounded-3xl shadow-sm border border-gray-200 dark:bg-gray-800 dark:border-gray-700"
-                        >
-                            <span class="text-4xl mb-4 block">🔒</span>
-                            <h3 class="text-xl font-bold mb-2">
-                                Absolute Privacy
-                            </h3>
-                            <p class="text-gray-600 dark:text-gray-400">
-                                Your files never leave your device. All
-                                processing is 100% offline, guaranteed.
-                            </p>
-                        </div>
-                        <div
-                            class="bg-white p-6 rounded-3xl shadow-sm border border-gray-200 dark:bg-gray-800 dark:border-gray-700"
-                        >
-                            <span class="text-4xl mb-4 block">📴</span>
-                            <h3 class="text-xl font-bold mb-2">
-                                Fully Offline
-                            </h3>
-                            <p class="text-gray-600 dark:text-gray-400">
-                                No internet connection? No problem. Use the app
-                                anytime, anywhere.
-                            </p>
-                        </div>
-                        <div
-                            class="bg-white p-6 rounded-3xl shadow-sm border border-gray-200 dark:bg-gray-800 dark:border-gray-700"
-                        >
-                            <span class="text-4xl mb-4 block">✅</span>
-                            <h3 class="text-xl font-bold mb-2">
-                                Simple Interface
-                            </h3>
-                            <p class="text-gray-600 dark:text-gray-400">
-                                A clean and intuitive design makes converting
-                                your media a breeze for everyone.
-                            </p>
-                        </div>
-                        <div
-                            class="bg-white p-6 rounded-3xl shadow-sm border border-gray-200 dark:bg-gray-800 dark:border-gray-700"
-                        >
-                            <span class="text-4xl mb-4 block">🎬</span>
-                            <h3 class="text-xl font-bold mb-2">
-                                Wide Format Support
-                            </h3>
-                            <p class="text-gray-600 dark:text-gray-400">
-                                Convert between all major video, audio, and
-                                image formats with ease.
-                            </p>
-                        </div>
-                        <div
-                            class="bg-white p-6 rounded-3xl shadow-sm border border-gray-200 dark:bg-gray-800 dark:border-gray-700"
-                        >
-                            <span class="text-4xl mb-4 block">✨</span>
-                            <h3 class="text-xl font-bold mb-2">
-                                High Quality Output
-                            </h3>
-                            <p class="text-gray-600 dark:text-gray-400">
-                                Maintain the original quality of your media
-                                while converting to a new format.
-                            </p>
-                        </div>
-                    </div>
-                </section>
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="Media Converter Pro: Ultimate, back to top">
+          <img src="assets/icon-192.png" alt="" width="32" height="32" />
+          <span>Media Converter</span>
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#features">Features</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/simonpham/media_converter_ultimate">GitHub</a>
+        </nav>
+        <a class="btn btn-primary btn-small" href="https://play.google.com/store/apps/details?id=com.github.khangnt.mcp">
+          Get the app
+        </a>
+      </div>
+    </header>
 
-                <!-- App Screenshots Section -->
-                <section
-                    class="py-12 border-t border-gray-200 dark:border-gray-700"
-                >
-                    <h2
-                        class="text-3xl font-bold text-center text-gray-900 dark:text-white mb-8"
-                    >
-                        A Glimpse Inside
-                    </h2>
-                    <div
-                        class="flex flex-col sm:flex-row justify-center space-y-8 sm:space-y-0 sm:space-x-8"
-                    >
-                        <div class="flex flex-col items-center">
-                            <!-- Screenshot 1 -->
-                            <img
-                                src="assets/screenshot1.png"
-                                alt="Conversion Manager screen (Light Theme)"
-                                class="w-48 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-700 block dark:hidden"
-                            />
-                            <img
-                                src="assets/screenshot1-dark.png"
-                                alt="Conversion Manager screen (Dark Theme)"
-                                class="w-48 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-700 hidden dark:block"
-                            />
-                            <p
-                                class="mt-4 text-center text-gray-600 dark:text-gray-400"
-                            >
-                                Manage Your Conversions
-                            </p>
-                        </div>
-                        <div class="flex flex-col items-center">
-                            <!-- Screenshot 2 -->
-                            <img
-                                src="assets/screenshot2.png"
-                                alt="Conversion Creation screen (Light Theme)"
-                                class="w-48 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-700 block dark:hidden"
-                            />
-                            <img
-                                src="assets/screenshot2-dark.png"
-                                alt="Conversion Creation screen (Dark Theme)"
-                                class="w-48 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-700 hidden dark:block"
-                            />
-                            <p
-                                class="mt-4 text-center text-gray-600 dark:text-gray-400"
-                            >
-                                Start a New Conversion
-                            </p>
-                        </div>
-                        <div class="flex flex-col items-center">
-                            <!-- Screenshot 3 -->
-                            <img
-                                src="assets/screenshot3.png"
-                                alt="Choose output format screen (Light Theme)"
-                                class="w-48 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-700 block dark:hidden"
-                            />
-                            <img
-                                src="assets/screenshot3-dark.png"
-                                alt="Choose output format screen (Dark Theme)"
-                                class="w-48 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-700 hidden dark:block"
-                            />
-                            <p
-                                class="mt-4 text-center text-gray-600 dark:text-gray-400"
-                            >
-                                Many Output Formats
-                            </p>
-                        </div>
-                        <div class="flex flex-col items-center">
-                            <!-- Screenshot 4 -->
-                            <img
-                                src="assets/screenshot4.png"
-                                alt="Settings screen (Light Theme)"
-                                class="w-48 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-700 block dark:hidden"
-                            />
-                            <img
-                                src="assets/screenshot4-dark.png"
-                                alt="Settings screen (Dark Theme)"
-                                class="w-48 rounded-3xl shadow-lg border border-gray-200 dark:border-gray-700 hidden dark:block"
-                            />
-                            <p
-                                class="mt-4 text-center text-gray-600 dark:text-gray-400"
-                            >
-                                Configure Your App
-                            </p>
-                        </div>
-                    </div>
-                </section>
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="wrap">
+          <img
+            class="hero-icon rise"
+            src="assets/icon-192.png"
+            srcset="assets/icon-192.png 1x, assets/icon-512.png 3x"
+            width="88"
+            height="88"
+            alt="Media Converter Pro: Ultimate app icon"
+          />
+          <ul class="chips rise">
+            <li>Free</li>
+            <li>Works offline</li>
+            <li>Open source</li>
+          </ul>
+          <h1 class="rise rise-2">Convert video and audio. <em>Right on your phone.</em></h1>
+          <p class="lead rise rise-2">
+            MP4 to MP3, MKV to MP4, a clip to a GIF. 25 formats, powered by FFmpeg.
+            Your files never leave your device.
+          </p>
+          <div class="actions rise rise-3">
+            <a class="btn btn-primary btn-big" href="https://play.google.com/store/apps/details?id=com.github.khangnt.mcp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+              Get it on Google Play
+            </a>
+            <a class="btn btn-quiet btn-big" href="https://github.com/simonpham/media_converter_ultimate">
+              View the source
+            </a>
+          </div>
+          <p class="fineprint rise rise-3">Android 7.0 or later · 13 languages · No account</p>
 
-                <!-- Privacy Policy & Footer -->
-                <footer
-                    class="mt-12 py-8 text-center border-t border-gray-200 dark:border-gray-700"
-                >
-                    <a
-                        href="privacy-policy.html"
-                        class="text-blue-600 dark:text-blue-400 hover:underline font-bold"
-                    >
-                        View Privacy Policy
-                    </a>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-4">
-                        &copy; 2025 Media Converter Pro: Ultimate. All Rights
-                        Reserved.
-                    </p>
-                </footer>
+          <div class="stage rise rise-3">
+            <div class="device device-tablet">
+              <picture>
+                <source srcset="assets/shots/queue-tablet-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img
+                  src="assets/shots/queue-tablet-light.webp"
+                  width="1600"
+                  height="963"
+                  alt="Job manager on a tablet: quick convert presets on the left, two videos converting, two files waiting and finished files below"
+                  fetchpriority="high"
+                />
+              </picture>
             </div>
+            <div class="device device-phone">
+              <picture>
+                <source srcset="assets/shots/queue-phone-dark.webp" media="(prefers-color-scheme: dark)" />
+                <img
+                  src="assets/shots/queue-phone-light.webp"
+                  width="720"
+                  height="1533"
+                  alt="The same job manager on a phone, with quick convert cards above the running jobs"
+                />
+              </picture>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <script>
-            const themeToggleBtn = document.getElementById("theme-toggle");
-            const sunIcon = document.getElementById("sun-icon");
-            const moonIcon = document.getElementById("moon-icon");
-            const html = document.documentElement;
+      <!-- How it works -->
+      <section class="section band">
+        <div class="wrap">
+          <div class="section-head center">
+            <h2><span class="emoji" aria-hidden="true">🚀</span>Three taps. That's it.</h2>
+            <p>No account, no upload, no waiting in a queue on someone's server.</p>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Pick your files</h3>
+              <p>One video or a whole folder of them. Audio works too.</p>
+            </li>
+            <li>
+              <h3>Choose what you want</h3>
+              <p>Tap a quick preset like <strong>Smaller video</strong>, or pick a format and fine-tune it.</p>
+            </li>
+            <li>
+              <h3>Convert</h3>
+              <p>It runs in the background. Open or share the result when it's done.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-            const prefersDark = window.matchMedia(
-                "(prefers-color-scheme: dark)",
-            ).matches;
-            const storedTheme = localStorage.getItem("theme");
+      <!-- Features -->
+      <section class="section" id="features">
+        <div class="wrap">
+          <div class="section-head">
+            <h2><span class="emoji" aria-hidden="true">✨</span>What you can do.</h2>
+            <p>Simple when you want it simple. Every FFmpeg knob when you don't.</p>
+          </div>
 
-            // Initial theme setup on page load
-            if (storedTheme === "dark" || (!storedTheme && prefersDark)) {
-                html.classList.add("dark");
-                sunIcon.classList.add("hidden");
-                moonIcon.classList.remove("hidden");
-            } else {
-                html.classList.remove("dark");
-                sunIcon.classList.remove("hidden");
-                moonIcon.classList.add("hidden");
-            }
+          <article class="feature">
+            <div class="feature-text">
+              <h3>Pick a task, not a codec</h3>
+              <p class="lead">
+                Quick presets turn "I need this smaller" into one tap. Then change any setting you like.
+              </p>
+              <ul class="points">
+                <li><strong>Compatible video</strong> plays everywhere. <strong>Smaller video</strong> fits in a chat.</li>
+                <li><strong>MP3 music</strong> keeps the artwork. <strong>Lossless audio</strong> keeps every bit.</li>
+                <li>Set your favorite format as the default and skip the picker next time.</li>
+              </ul>
+            </div>
+            <div class="feature-shot">
+              <div class="device device-tablet">
+                <img
+                  src="assets/shots/presets-tablet.webp"
+                  width="1600"
+                  height="963"
+                  loading="lazy"
+                  alt="Quick presets dialog: compatible video, smaller video, high-quality video, MP3 music, compact audio and lossless audio"
+                />
+              </div>
+            </div>
+          </article>
 
-            // Handle the theme toggle click
-            themeToggleBtn.addEventListener("click", () => {
-                if (html.classList.contains("dark")) {
-                    html.classList.remove("dark");
-                    localStorage.setItem("theme", "light");
-                    sunIcon.classList.remove("hidden");
-                    moonIcon.classList.add("hidden");
-                } else {
-                    html.classList.add("dark");
-                    localStorage.setItem("theme", "dark");
-                    sunIcon.classList.add("hidden");
-                    moonIcon.classList.remove("hidden");
-                }
-            });
-        </script>
-    </body>
+          <article class="feature flip">
+            <div class="feature-text">
+              <h3>25 formats, the real ones</h3>
+              <p class="lead">
+                FFmpeg does the work, so you get proper codecs and real options. Not a watered-down list.
+              </p>
+              <p class="formats-label">Video</p>
+              <ul class="formats" aria-label="Video formats">
+                <li>MP4</li><li>MOV</li><li>MKV</li><li>WEBM</li><li>AVI</li><li>WMV</li><li>FLV</li><li>TS</li><li>3GP</li><li>OGV</li><li>GIF</li>
+              </ul>
+              <p class="formats-label">Audio</p>
+              <ul class="formats" aria-label="Audio formats">
+                <li>MP3</li><li>M4A</li><li>AAC</li><li>FLAC</li><li>OPUS</li><li>OGG</li><li>WAV</li><li>WMA</li><li>AIFF</li><li>AC3</li><li>EAC3</li><li>AMR</li><li>MKA</li><li>CAF</li>
+              </ul>
+              <ul class="points">
+                <li>H.264, H.265 (HEVC), VP9 and ProRes, with CRF quality and encoder presets.</li>
+                <li>Sample rates, bitrates and 5.1 surround. Album art and subtitles come along.</li>
+              </ul>
+            </div>
+            <div class="feature-shot">
+              <div class="device device-tablet">
+                <img
+                  src="assets/shots/formats-tablet.webp"
+                  width="1600"
+                  height="963"
+                  loading="lazy"
+                  alt="Choose output format: a grid of video and audio formats next to a conversion summary with H.264, CRF 18 and AAC"
+                />
+              </div>
+            </div>
+          </article>
+
+          <article class="feature">
+            <div class="feature-text">
+              <h3>Trim before you convert</h3>
+              <p class="lead">Only need 30 seconds of a 3-minute clip? Drag the handles and convert just that part.</p>
+              <ul class="points">
+                <li>A frame preview for video and the full waveform for audio.</li>
+                <li>Type an exact start and end time when dragging isn't precise enough.</li>
+                <li>Cut the silence from voice recordings.</li>
+              </ul>
+            </div>
+            <div class="feature-shot">
+              <div class="device device-tablet">
+                <img
+                  src="assets/shots/trim-tablet.webp"
+                  width="1600"
+                  height="963"
+                  loading="lazy"
+                  alt="Trim media screen: a video frame preview, a filmstrip timeline with trim handles, and start and end time fields"
+                />
+              </div>
+            </div>
+          </article>
+
+          <article class="feature flip">
+            <div class="feature-text">
+              <h3>Queue it up and walk away</h3>
+              <p class="lead">Add ten files, lock your phone, come back to ten converted files.</p>
+              <ul class="points">
+                <li>Conversions keep running in the background, with progress in the notification.</li>
+                <li>Stop one anytime. The rest keep going.</li>
+                <li>Open, share or find the output with one tap. It's saved where you choose.</li>
+              </ul>
+            </div>
+            <div class="feature-shot phones">
+              <div class="device device-phone">
+                <img
+                  src="assets/shots/queue-phone-light.webp"
+                  width="720"
+                  height="1533"
+                  loading="lazy"
+                  alt="Job manager in light mode with a video converting"
+                />
+              </div>
+              <div class="device device-phone">
+                <img
+                  src="assets/shots/queue-phone-dark.webp"
+                  width="720"
+                  height="1533"
+                  loading="lazy"
+                  alt="Job manager in dark mode with two videos converting and a file waiting"
+                />
+              </div>
+            </div>
+          </article>
+
+          <article class="feature">
+            <div class="feature-text">
+              <h3>Your phone, your rules</h3>
+              <p class="lead">Settings that explain themselves, for when you want more control.</p>
+              <ul class="points">
+                <li>Choose how many threads and how many jobs run at once.</li>
+                <li>Pick the output folder and what happens when a file name already exists.</li>
+                <li>Search, copy or export the FFmpeg log when something looks off.</li>
+              </ul>
+            </div>
+            <div class="feature-shot">
+              <div class="device device-tablet">
+                <img
+                  src="assets/shots/settings-tablet.webp"
+                  width="1600"
+                  height="963"
+                  loading="lazy"
+                  alt="Settings on a tablet: conversion and output options on the left, the thread count slider with an explanation on the right"
+                />
+              </div>
+            </div>
+          </article>
+
+          <div class="cards four" style="margin-top: var(--s24)">
+            <div class="card">
+              <span class="icon" aria-hidden="true">📱</span>
+              <h3>Phones, tablets, foldables</h3>
+              <p>The layout adapts to your screen, from a small phone to a big tablet.</p>
+            </div>
+            <div class="card">
+              <span class="icon" aria-hidden="true">🐢</span>
+              <h3>Kind to older phones</h3>
+              <p>If your phone encodes slowly, the app suggests a faster preset.</p>
+            </div>
+            <div class="card">
+              <span class="icon" aria-hidden="true">🌐</span>
+              <h3>13 languages</h3>
+              <p>English, Deutsch, Español, Bahasa Indonesia, Italiano, 日本語, Polski, Português, Русский, Türkçe, Tiếng Việt, 简体中文 and 繁體中文.</p>
+            </div>
+            <div class="card">
+              <span class="icon" aria-hidden="true">🌙</span>
+              <h3>Light and dark</h3>
+              <p>Follows your system theme, or pick one yourself.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy -->
+      <section class="section band" id="privacy">
+        <div class="wrap">
+          <div class="section-head center">
+            <h2><span class="emoji" aria-hidden="true">🔒</span>Your files stay on your phone.</h2>
+            <p>That's not a setting. It's how the app works.</p>
+          </div>
+          <div class="cards four">
+            <div class="card">
+              <h3>Converted on your device</h3>
+              <p>FFmpeg runs on your phone. Your videos and songs are never uploaded anywhere.</p>
+            </div>
+            <div class="card">
+              <h3>Works offline</h3>
+              <p>Turn on airplane mode and convert. Every feature still works.</p>
+            </div>
+            <div class="card">
+              <h3>No account</h3>
+              <p>No sign-up, no email, no login. Install it and start converting.</p>
+            </div>
+            <div class="card">
+              <h3>Ads keep it free</h3>
+              <p>Google AdMob shows the ads, and Google's privacy policy covers what it collects.</p>
+            </div>
+          </div>
+          <p class="more">The details are in the <a href="privacy-policy.html">privacy policy</a>.</p>
+        </div>
+      </section>
+
+      <!-- Open source -->
+      <section class="section">
+        <div class="wrap">
+          <div class="oss">
+            <h2><span class="emoji" aria-hidden="true">💜</span>Free and open source.</h2>
+            <p>
+              Every line is on GitHub under GPL-3.0. Read it, build it, or send a fix. It's built with Flutter and
+              FFmpeg, and it all started in 2018 as a native Android app I made with Khang Nguyen.
+            </p>
+            <p>If it saves you time, you can buy me a coffee. It keeps the updates coming. 🦊</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://github.com/simonpham/media_converter_ultimate">Source on GitHub</a>
+              <a class="btn btn-quiet" href="https://github.com/sponsors/simonpham">GitHub Sponsors</a>
+              <a class="btn btn-quiet" href="https://ko-fi.com/simonpham">Ko-fi</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section band" id="faq">
+        <div class="wrap">
+          <div class="section-head center">
+            <h2><span class="emoji" aria-hidden="true">🙋</span>Questions.</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Is it really free?</summary>
+              <div>
+                <p>Yes. Every feature is free, with no limits and no pro tier. Ads pay for it.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Do my files get uploaded?</summary>
+              <div>
+                <p>No. The conversion runs on your phone with FFmpeg. Your files never leave it.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Do I need an internet connection?</summary>
+              <div>
+                <p>No. Converting works fully offline. The internet is only used to load ads.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Why is converting video slow on my phone?</summary>
+              <div>
+                <p>
+                  Video encoding is heavy work, and older phones feel it. Pick a faster encoder preset like
+                  <strong>veryfast</strong> in the video settings. Files get a bit bigger, but it's much quicker.
+                  The app suggests this when it notices a slow encode.
+                </p>
+                <p>Making the video smaller (720p instead of 1080p) helps a lot too.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Does it keep converting if I leave the app?</summary>
+              <div>
+                <p>
+                  Yes. Conversions run in the background with a notification. Some phones are aggressive about
+                  battery saving. If yours stops the app, turn on <strong>Keep App Running</strong> in Settings.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Where are my converted files?</summary>
+              <div>
+                <p>
+                  In <strong>Download › MediaConverterPro</strong> by default. You can pick another folder in Settings,
+                  and open or share any file right from the job list.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Is there an iPhone version?</summary>
+              <div>
+                <p>Not yet. It's Android only for now.</p>
+              </div>
+            </details>
+            <details>
+              <summary>I found a bug. Where do I report it?</summary>
+              <div>
+                <p>
+                  Open an issue on <a href="https://github.com/simonpham/media_converter_ultimate/issues">GitHub</a>
+                  or email <a href="mailto:support@sofluffy.io">support@sofluffy.io</a>. The log from the job helps a
+                  lot, and you can copy it right from the app.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final call -->
+      <section class="section final">
+        <div class="wrap">
+          <h2>Ready to convert?</h2>
+          <p>Free on Google Play. No account, no upload.</p>
+          <div class="actions">
+            <a class="btn btn-primary btn-big" href="https://play.google.com/store/apps/details?id=com.github.khangnt.mcp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+              Get it on Google Play
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-about">
+            <a class="brand" href="#top">
+              <img src="assets/icon-192.png" alt="" width="32" height="32" />
+              <span>Media Converter Pro: Ultimate</span>
+            </a>
+            <p>Convert video and audio right on your phone. Made by SoFluffy.</p>
+          </div>
+          <div>
+            <h3>App</h3>
+            <ul>
+              <li><a href="https://play.google.com/store/apps/details?id=com.github.khangnt.mcp">Google Play</a></li>
+              <li><a href="privacy-policy.html">Privacy</a></li>
+              <li><a href="terms-of-service.html">Terms</a></li>
+              <li><a href="mailto:support@sofluffy.io">Support</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Open source</h3>
+            <ul>
+              <li><a href="https://github.com/simonpham/media_converter_ultimate">GitHub</a></li>
+              <li><a href="https://github.com/simonpham/media_converter_ultimate/issues">Report an issue</a></li>
+              <li><a href="https://github.com/simonpham/media_converter_ultimate/blob/dev/LICENSE">License (GPL-3.0)</a></li>
+              <li><a href="https://github.com/sponsors/simonpham">Sponsor</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>SoFluffy</h3>
+            <ul>
+              <li><a href="https://ferret.sofluffy.io">Ferret</a></li>
+              <li><a href="https://lumide.dev">Lumide</a></li>
+              <li><a href="https://rr.sofluffy.io">RR Pocket</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 SoFluffy 🦊</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </body>
 </html>
