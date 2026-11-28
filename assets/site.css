@@ -442,9 +442,6 @@ p {
   color: var(--ink-2);
 }
 
-.emoji {
-  margin-right: 0.15em;
-}
 
 /* Steps */
 
@@ -634,12 +631,6 @@ p {
   font-size: 19px;
 }
 
-.card .icon {
-  display: block;
-  margin-bottom: var(--s3);
-  font-size: 28px;
-  line-height: 1;
-}
 
 .card p {
   margin-top: var(--s2);
